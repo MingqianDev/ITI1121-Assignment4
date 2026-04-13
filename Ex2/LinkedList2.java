@@ -19,6 +19,18 @@ public class LinkedList2 {
 
         // YOUR CODE COMES HERE
 
+        while (p != null) {
+            Node newNode = new Node();
+            newNode.value = p.value;
+            newNode.next = reverse;
+
+            reverse = newNode;
+
+            p = p.next;
+        }
+
+        return reverse;
+
     } // end of reverse()
 
     /**
@@ -27,6 +39,12 @@ public class LinkedList2 {
      */
     static void display(Node first) {
         // YOUR CODE COMES HERE
+        Node currNode = first;
+
+        while (currNode != null) {
+            System.out.printf("%d ", currNode.value);
+            currNode = currNode.next;
+        }
     } // end of display()
 
     /**
@@ -34,6 +52,17 @@ public class LinkedList2 {
      */
     static int count(Node head) {
         // YOUR CODE COMES HERE
+        int count = 0;
+        Node currNode = head;
+
+        while (currNode != null) {
+            if (currNode.value == 0) {
+                ++count;
+            }
+            currNode = currNode.next;
+        }
+
+        return count;
     }// end of count()
 
     /**
@@ -42,6 +71,15 @@ public class LinkedList2 {
      */
     static int countRecursive(Node head) {
         // YOUR CODE COMES HERE
+        if (head == null) {
+            return 0;
+        }
+        
+        if (head.value == 0) {
+            return countRecursive(head.next) + 1;
+        }
+
+        return countRecursive(head.next);
     } // end of countRecursive()
 
     public static void main(String[] args) {

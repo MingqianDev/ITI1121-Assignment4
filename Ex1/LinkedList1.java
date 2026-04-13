@@ -48,9 +48,23 @@ public class LinkedList1 {
         if (head == null) {
             // The list is empty.
             // YOUR FIRST PIECE OF CODE COMES HERE
+            return false;
         }
 
         // YOUR SECOND PIECE OF CODE COME HERE
+        Node current = head.next;
+        Node prevNode = head;
+
+        while (current != null) {
+            if (current.value.equals(obj)) {
+                // remove the item
+                prevNode.next = current.next;
+                return true;
+            }
+            current = current.next;
+            prevNode = prevNode.next;
+        }
+        return false;
 
     } // end of remove()
 
@@ -67,9 +81,22 @@ public class LinkedList1 {
         if (head == null) {
             // The new item is the first (and only) one in the list.
             // YOUR FIRST PIECE OF CODE COMES HERE
+            head = newNode;
         }
 
         // YOUR SECOND PIECE OF CODE COME HERE
+        Node currNode = head.next;
+        Node prevNode = head;
+
+        while(currNode != null) {
+            if(currNode.value.compareTo(obj) > 0) {
+                prevNode.next = newNode;
+                newNode.next = currNode;
+                return;
+            }
+            currNode = currNode.next;
+            prevNode = prevNode.next;
+        }
 
     } // end of add()
 
@@ -87,6 +114,14 @@ public class LinkedList1 {
 
         // YOUR FIRST PIECE OF CODE COMES HERE
 
+        int count = 0;
+        Node currNode = head;
+        
+        while (currNode != null) {
+            ++count;
+            currNode = currNode.next;
+        }
+
         /*
          * Create an array just large enough to hold all the
          * list elements. Go through the list again and
@@ -94,6 +129,16 @@ public class LinkedList1 {
          */
 
         // YOUR SECOND PIECE OF CODE COMES HERE
+
+        elements = new String[count];
+        currNode = head;
+
+        for (int i = 0; i < elements.length; i++) {
+            elements[i] = currNode.value;
+            currNode = currNode.next;
+        }
+
+        return elements;
 
     } // end of getList()
 

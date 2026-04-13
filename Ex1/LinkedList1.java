@@ -55,6 +55,11 @@ public class LinkedList1 {
         Node current = head.next;
         Node prevNode = head;
 
+        if (head.value.equals(obj)) {
+            head = head.next;
+            return true;
+        }
+
         while (current != null) {
             if (current.value.equals(obj)) {
                 // remove the item
@@ -82,13 +87,21 @@ public class LinkedList1 {
             // The new item is the first (and only) one in the list.
             // YOUR FIRST PIECE OF CODE COMES HERE
             head = newNode;
+            return;
         }
 
         // YOUR SECOND PIECE OF CODE COME HERE
         Node currNode = head.next;
         Node prevNode = head;
 
+        if (prevNode.value.compareTo(obj) > 0) {
+            head = newNode;
+            head.next = prevNode;
+            return;
+        }
+
         while(currNode != null) {
+            // currNode unicode value is bigger than obj
             if(currNode.value.compareTo(obj) > 0) {
                 prevNode.next = newNode;
                 newNode.next = currNode;
@@ -97,6 +110,9 @@ public class LinkedList1 {
             currNode = currNode.next;
             prevNode = prevNode.next;
         }
+
+        prevNode.next = newNode;
+        return;
 
     } // end of add()
 
